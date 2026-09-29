@@ -5,7 +5,7 @@ async function renderMyNote() {
     const getRndInteger = (min, max) => Math.floor(Math.random() * (max - min) ) + min;
     const randomIndex = getRndInteger(2, resArray.length - 1);
     notesEle.innerHTML = `
-      ${resArray[randomIndex] || ''}<br>
+      [${randomIndex}] ${resArray[randomIndex] || ''}<br>
       ${resArray[randomIndex + 1] || ''}
     `;
   };

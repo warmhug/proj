@@ -246,11 +246,11 @@
 
   // 不能用 ~ 表示用户
   const filePaths = [
-    // ['.npmrc', '/Users/hua/.npmrc'],
     // ['ss.yaml(clash-meta)', '/Users/hua/.config/clash.meta/ss.yaml'],
     ['ss.yaml', '/Users/hua/.config/clash/ss.yaml'],
     ['.zshrc', '/Users/hua/.zshrc'],
     ['.zsh_history', '/Users/hua/.zsh_history'],
+    ['.npmrc', '/Users/hua/.npmrc'],
     ['.gitconfig', '/Users/hua/.gitconfig'],
     ['.gitconfig-github', '/Users/hua/.gitconfig-github'],
     ['apache', '/etc/apache2/httpd.conf'],

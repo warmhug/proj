@@ -7,151 +7,89 @@ permalink: /
 
 # .
 
-网易 [科技](https://tech.163.com/)  [财经](https://money.163.com/) [国际](https://news.163.com/world/)
-[热榜](https://tophub.today/) [人人PD](http://www.woshipm.com)
-[pmbaobao](https://www.pmbaobao.com/) [36kr热榜](https://www.36kr.com/hot-list/catalog)
-
-[oschina](https://www.oschina.net) [极客公园](https://www.geekpark.net)
-[少数派](https://sspai.com) [凤凰网](https://www.ifeng.com)
-[蜻蜓](https://www.qingting.fm/) [什么值得买](https://www.smzdm.com)
-[奇绩创坛](https://www.miracleplus.com)  [壹心理](https://www.xinli001.com)
+[网易科技](https://tech.163.com/) [热榜](https://tophub.today/) [人人PD](http://www.woshipm.com)
+[36kr热榜](https://www.36kr.com/hot-list/catalog)
+[极客公园](https://www.geekpark.net) [少数派](https://sspai.com)
+[oschina](https://www.oschina.net) [奇绩创坛](https://www.miracleplus.com)
+[壹心理](https://www.xinli001.com) [蜻蜓](https://www.qingting.fm/)
 
 [时代周刊](https://time.com)  [纽约时报](https://nytimes.com) [华尔街日报](https://www.wsj.com)
 https://youtube.com  https://instagram.com  https://whatsapp.com
 https://www.nature.com  https://www.science.org   https://www.economist.com
 https://www.vogue.com  https://cnn.com
 
-[科技周刊](https://www.ruanyifeng.com/blog/2026/02/weekly-issue-386.html)
-hacknews中文 https://feedme.icu  https://github.com/ccbikai/hacker-news
-
----
-
+[科技周刊](https://www.ruanyifeng.com/blog/2026/06/weekly-issue-401.html)
+hacknews中文 https://github.com/ccbikai/hacker-news
+[pmbaobao](https://www.pmbaobao.com/)
 [设计工具排名](https://uxtools.co/tools/design)
-[Stack Overflow Developer Survey](https://insights.stackoverflow.com/survey)
-[stateofjs](https://stateofjs.com/) | [stateofcss](https://stateofcss.com/)
-[stateofreact](https://2023.stateofreact.com)
-https://endoflife.date/nodejs
-https://risingstars.js.org  https://www.react-next.com
-https://github.com/enaqx/awesome-react
-https://github.com/brillout/awesome-react-components
 
-[ua 检测](https://github.com/ded/bowser) / [特性检测](https://github.com/barisaydinoglu/Detectizr)
-https://prettier.io/playground/
-https://experiments.withgoogle.com/collection/chrome
-https://www.chromestatus.com/features
-https://webkit.org
+https://www.npmjs.com/~warmhug
+https://www.npmjs.com/org/huajs
+https://www.npmjs.com/org/warm_hug
+https://gitlab.com/warmhug/test
 GitHub登录 https://codesandbox.io  https://codepen.io
 
-- https://www.npmjs.com/~warmhug
-- https://www.npmjs.com/org/huajs
-- https://www.npmjs.com/org/warm_hug
-https://gitlab.com/warmhug/test
 
 
-------
+------ 在线工具
 
+https://time.is  https://datetime.app
 
-https://lanhuapp.com/
-国产产品设计工具 https://mastergo.com/
-如何看待罗永浩代言蓝湖旗下的产品mastergo？ https://www.zhihu.com/question/532111626/answer/2492966864
-2026-03-10
+Responsively App https://github.com/responsively-org/responsively-app
+like jq for markdown https://github.com/yshavit/mdq
+https://www.devtoolsdaily.com/jq_playground/
+https://url-decode.com/all-tools
 
-https://github.com/twwch/DeepDiagram
-https://github.com/DayuanJiang/next-ai-draw-io  https://next-ai-drawio.jiang.jp/zh
-开源白板工具 https://github.com/plait-board/drawnix
-简历生成 https://github.com/visiky/resume
-2026-03
+文字图
+https://emojis.click/zh
+https://asciiflow.com/
+https://ascii-tree-generator.com/
 
-https://ui-kit.co/
-https://framer.com/
-2026-02
+markdown 表情 :+1: :smile: :smiley: :laughing:
+- [emojispark](https://emojispark.com/)
+- [emoji8](https://emoji8.com/zh-hans/)
+- [emoji-cheat-sheet](https://www.webpagefx.com/tools/emoji-cheat-sheet/)
 
-Zeplin 设计交付与开发协作平台
-即时设计 https://js.design/
-设计稿转 vue 代码 https://code.fun/
-腾讯 codesign https://codesign.qq.com/
-https://www.antforfigma.com
-2025-12
+艺术字
+- [asciiart](https://asciiart.website)
+- [figlet](http://www.figlet.org/examples.html)
+- [text-to-ascii-art](https://www.asciiart.eu/text-to-ascii-art)
 
-神器来袭！Pencil让UI设计彻底变天 https://m.toutiao.com/is/QqEMd_giyNo
-https://soloist.ai/
-https://github.com/abi/screenshot-to-code
-https://docmost.com/
-2025
+占位图
+- [dummyimage](https://dummyimage.com/750x300/eee/f0f)
+- [生成logo](https://www.logo.surf/)
+- [颜色选择](https://htmlcolorcodes.com/zh/) [flickr](https://flickr.com)
+https://www.iconfont.cn/
 
-蚂蚁 https://www.weavefox.cn/ (https://www.yuque.com/weavefox/intro/intro)
-百度 comate f2c https://cloud.baidu.com/doc/COMATE/s/jm5atx00b
-网易-海豹D2C https://music.163.com/st/seal
-https://cn.nocobase.com/
-rust 图片编辑器 https://editor.graphite.rs
-2024
+国外图片站点
+https://www.pexels.com/zh-cn/
+https://pixabay.com/
 
-antd-lowcode http://g.alicdn.com/code/npm/@ali/antd-lowcode/0.5.1/example/index.html
-宜搭 云凤蝶 阿里云外网建站 https://ac.aliyun.com/jianzhan
-微软 Power Platform / AWS honeycode / mendix https://www.mendix.com
-https://github.com/alibaba/lowcode-engine
-https://github.com/baidu/amis
-https://github.com/imcuttle/mometa
-2022
+pdf转markdown https://github.com/MarkPDFdown/markpdfdown
+pdf转word: 夸克浏览器-工具 / https://www.tongyi.com/discover/convert
+语音转文字 https://www.zaixianai.cn/voiceToText
+拼图 https://img.ops-coffee.com/
+https://nextbconvert.com/en
+https://tinyurl.com/
 
-https://gsuite.google.com   https://docs.google.com
-腾讯文档 https://docs.qq.com
-字节 https://www.larksuite.com
-https://www.onlyoffice.com (https://github.com/ranuts/document)
-阿里云office文件嵌入服务 https://help.aliyun.com/document_detail/63273.html
-https://github.com/Pagedraw/pagedraw
-https://github.com/noflo
-https://github.com/GrapesJS/grapesjs
-表单搭建: https://github.com/alibaba/formily , https://github.com/mozilla-services/react-jsonschema-form , https://github.com/final-form/react-final-form , http://xiehuiqi220.github.io/AForm/doc/book/index.html
-2021
+https://path-motion.yysuni.com/canvas
+https://www.svgshow.cn/
+https://github.com/liujuntao123/new-svg-viewer
 
-https://www.notion.com
-https://coda.io
-https://evernote.com
-https://affine.pro  (2024字节刘义)
-https://roamresearch.com
-https://www.craft.do
-https://imubu.com
-https://xiezuocat.com
-https://github.com/batnoter/batnoter
-https://github.com/foambubble/foam
-2020 笔记软件
+https://clipso.agilestudio.cn/
 
-https://github.com/mermaid-js/mermaid
-https://github.com/excalidraw/excalidraw
-https://github.com/jgraph/drawio (https://github.com/jgraph/mxgraph)
-https://modao.cc
-https://www.processon.com
-https://www.mindnode.com
-https://www.photopea.com
-https://www.cloudskew.com
-https://plantuml.com/zh
-https://github.com/mingrammer/diagrams
-https://github.com/bpmn-io/diagram-js
-https://github.com/xyflow/xyflow
-https://github.com/visjs
-https://github.com/tldraw/tldraw
-https://slides.com
-https://github.com/pipipi-pikachu/PPTist  https://github.com/gitbrent/PptxGenJS
-原型 https://www.xiaopiu.com  https://www.justinmind.com
-白板 https://mural.co  https://miro.com
-收费: Microsoft Visio , visual-paradigm , gliffy , terrastruct , isoflow , gojs , jointjs , jsplumbtoolkit , yworks , mindfusion-diagram , visme , sheetui
-其他: edrawsoft , freedgo, websequencediagrams , chartmage , thebrain , omnigraffle , flowchart
-2020
+独立开发者工具 https://github.com/yaolifeng0629/Awesome-independent-tools
+新闻订阅 https://github.com/sansan0/TrendRadar
+https://github.com/glidea/zenfeed
+https://github.com/w4n9hu1/hot-hub-web
+白噪音 https://soundbox.fun/
 
-SaaS行业导航 http://www.allsaas.cn
-SaaS: 氚云, 搭搭云, 明道云, salesforce, appsheet, fibery, openchakra, tumult, zoho , Google Web Designer(类似 Dreamweaver 2013 发布 2017 停止更新)
-孟方(游圣) https://www.aliyun.com/product/developerservices/cadt
-2020
-
-https://github.com/Microsoft/ailab/tree/master/Sketch2Code
-https://github.com/tonybeltramelli/pix2code
-https://github.com/emilwallner/Screenshot-to-code
-https://www.wix.com/
-2018
 
 
 ------ cdn
+
+请详细描述这张图片的内容，包括主体、文字、颜色、布局和可能的用途。
+https://gw.alipayobjects.com/zos/rmsportal/KZIUjJJZTEqMOgBHQkCb.png
 
 data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cG9seWdvbiBwb2ludHM9IjEyLDIgMTUsOSAyMiw5IDE3LDE0IDE5LDIxIDEyLDE3IDUsMjEgNywxNCAyLDkgOSw5IiBmaWxsPSIjRkZDMTMwIi8+PC9zdmc+
 
@@ -205,6 +143,10 @@ bootstrap.js v3.3.7 https://gw.alipayobjects.com/os/rmsportal/MoeUXzBfoEONHwCbBv
 
 
 # 前端
+
+
+https://github.com/facebook/astryx
+2026-06
 
 https://github.com/lmn1919/dompdf.js
 https://github.com/wzc520pyfm/react-devtools-plus
@@ -370,7 +312,25 @@ https://github.com/handsontable/handsontable
 2018 antd-mobile 旧 demo 备份
 
 
+--- 通用
 
+[Stack Overflow Developer Survey](https://insights.stackoverflow.com/survey)
+[stateofjs](https://stateofjs.com/) | [stateofcss](https://stateofcss.com/)
+[stateofreact](https://2023.stateofreact.com)
+https://endoflife.date/nodejs
+https://risingstars.js.org
+...
+https://experiments.withgoogle.com/collection/chrome
+https://www.chromestatus.com/features
+https://webkit.org
+...
+https://prettier.io/playground/
+ua检测 https://github.com/ded/bowser
+特性检测 https://github.com/barisaydinoglu/Detectizr
+https://www.react-next.com
+https://github.com/enaqx/awesome-react
+https://github.com/brillout/awesome-react-components
+2018 - 2024
 
 
 
@@ -929,6 +889,10 @@ npx tsc -p tsconfig.json --traceResolution
 # 设备
 
 
+
+macbookpro 15-inch, 2018 我的电脑 chrome 里打开 chatgpt 网页, 非常卡顿, 输入文字都不流畅, 甚至让整个电脑都卡顿. 另外 gemini.google.com 网页也比较卡, 其他网站还好.  是什么原因? 是长时间没关闭 chrome 浏览器导致的吗?
+2026-07-27
+
 chrome 开启 Use graphics acceleration when available 在一些网站上会很卡 是怎么了
   backdrop-filter: blur() 在 Chromium 中是逐帧 GPU 操作，Intel 集显每帧都要对全屏像素做高斯模糊采样再合成，持续占满 GPU
 https://gemini.google.com/app/809e1ee587c6c7a2
@@ -1207,64 +1171,6 @@ bridge100: ...
 
 
 
-
------- 在线工具
-
-https://time.is  https://datetime.app
-
-Responsively App https://github.com/responsively-org/responsively-app
-like jq for markdown https://github.com/yshavit/mdq
-https://www.devtoolsdaily.com/jq_playground/
-https://url-decode.com/all-tools
-
-文字图
-https://emojis.click/zh
-https://asciiflow.com/
-https://ascii-tree-generator.com/
-
-markdown 表情 :+1: :smile: :smiley: :laughing:
-- [emojispark](https://emojispark.com/)
-- [emoji8](https://emoji8.com/zh-hans/)
-- [emoji-cheat-sheet](https://www.webpagefx.com/tools/emoji-cheat-sheet/)
-
-艺术字
-- [asciiart](https://asciiart.website)
-- [figlet](http://www.figlet.org/examples.html)
-- [text-to-ascii-art](https://www.asciiart.eu/text-to-ascii-art)
-
-占位图
-- [dummyimage](https://dummyimage.com/750x300/eee/f0f)
-- [生成logo](https://www.logo.surf/)
-- [颜色选择](https://htmlcolorcodes.com/zh/) [flickr](https://flickr.com)
-https://www.iconfont.cn/
-
-国外图片站点
-https://www.pexels.com/zh-cn/
-https://pixabay.com/
-
-pdf转markdown https://github.com/MarkPDFdown/markpdfdown
-pdf转word: 夸克浏览器-工具 / https://www.tongyi.com/discover/convert
-语音转文字 https://www.zaixianai.cn/voiceToText
-拼图 https://img.ops-coffee.com/
-https://nextbconvert.com/en
-https://tinyurl.com/
-
-https://path-motion.yysuni.com/canvas
-https://www.svgshow.cn/
-https://github.com/liujuntao123/new-svg-viewer
-
-https://clipso.agilestudio.cn/
-
-独立开发者工具 https://github.com/yaolifeng0629/Awesome-independent-tools
-新闻订阅 https://github.com/sansan0/TrendRadar
-https://github.com/glidea/zenfeed
-https://github.com/w4n9hu1/hot-hub-web
-白噪音 https://soundbox.fun/
-
-
-
-
-
 ------ Charles whistle
 > 2019 2024
 
@@ -1312,6 +1218,11 @@ Charles
 
 
 
+------ chromium
+
+chromium: ~/Library/Caches/ms-playwright/
+
+
 ------ chrome extensions
 
 https://peekfoc.us/
@@ -1334,7 +1245,11 @@ https://github.com/bywwcnll/StreamPanel
 
 
 
+
 ## vscode
+
+怎么禁止掉 vscode 启动时的 ts 等代码依赖分析, 改为按需自己触发.
+2026-06-25
 
 这个 vscode theme 是 GitHub Dark , 但背景黑色有点深, 有办法把黑色变浅一点吗? 或者有符合需求的其他皮肤推荐吗
 https://chatgpt.com/c/698ad4f1-7cb8-83a7-ab87-fadcacc949bc
@@ -2178,8 +2093,9 @@ https://chatgpt.com/c/69a853d5-eb38-8321-854e-0f17595844bb
 
 
 Android 软件:
-- MX播放器(VLC不能播放加密文件), 反编译apk: apktool/dex2jar/jd-gui/javadecompilers
+- Device Info HW, DevCheck
 - 微动手势(允许后台弹出界面和显示悬浮窗), automate, kwgt, popup widget, macrodroid, tasker, anywhere .
+- MX播放器(VLC不能播放加密文件), 反编译apk: apktool/dex2jar/jd-gui/javadecompilers
 
 iOS 快捷指令
 - 同步: Apple ID -> iCloud -> 使用iCloud的APP -> 显示全部 找到 快捷指令 勾选同步。

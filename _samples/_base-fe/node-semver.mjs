@@ -39,6 +39,7 @@ async function test() {
   console.log('log semver.satisfies: ', semver.satisfies('1.2.3-beta.0', '^1.2.2'));
   console.log('log semver.satisfies: ', semver.satisfies('1.2.3-beta.0', '^1.2.3', { includePrerelease: true }));
   console.log('log semver.satisfies: ', semver.satisfies('1.2.3-beta.0', '^1.2.3'));
+  console.log('semver.maxSatisfying: ', semver.maxSatisfying(['0.1.0-alpha.0', '0.1.0-beta.0', '0.1.0-alpha.1'], '0.1.*', { includePrerelease: true }));
   console.log('semver.maxSatisfying: ', semver.maxSatisfying(testVersions, '0.9.*'));
   console.log('semver.maxSatisfying: ', semver.maxSatisfying(testVersions, '0.9.*', { includePrerelease: true }));
   console.log('semver.maxSatisfying: ', semver.maxSatisfying(testVersions, '0.10.*'));
@@ -52,6 +53,8 @@ async function test() {
   console.log('major: ', semver.inc('1.2.3-beta.1', 'major'));
   console.log('minor: ', semver.inc('1.2.3-beta.1', 'minor'));
   console.log('patch: ', semver.inc('1.2.3-beta.1', 'patch'));
+  console.log('patch null: ', semver.inc(null, 'patch'));
+  console.log('patch undefined: ', semver.inc(undefined, 'patch'));
 
   // premajor 默认的预发布号 -0 结果为 2.0.0-0
   console.log('premajor: ', semver.inc('1.2.3-beta.1', 'premajor'));

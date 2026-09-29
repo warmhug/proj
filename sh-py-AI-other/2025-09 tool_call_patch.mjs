@@ -1,4 +1,13 @@
 
+
+
+/**
+问题:
+- 大模型 会多次 重复调用同一工具, 同一个参数
+- 返回的 tool_call arguments 参数格式有时候 有误
+*/
+
+
 /**
 "message": {
   "role": "assistant",
