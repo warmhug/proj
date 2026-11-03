@@ -132,6 +132,10 @@
         "title": "warmhug: terminal init"
       },
       {
+        "command": "warmhug.terminalCloseAll",
+        "title": "warmhug: terminal close all"
+      },
+      {
         "command": "warmhug.demo",
         "title": "warmhug: demo"
       }
@@ -176,6 +180,10 @@
         {
           "group": "z_commands",
           "command": "warmhug.terminalInit"
+        },
+        {
+          "group": "z_commands",
+          "command": "warmhug.terminalCloseAll"
         }
       ],
       "view/item/context": [
@@ -197,6 +205,11 @@
         {
           "group": "z_commands",
           "command": "warmhug.demo"
+        }
+      ],
+      "terminal/title": [
+        {
+          "command": "warmhug.terminalCloseAll"
         }
       ],
       "warmhug.demo.context": [

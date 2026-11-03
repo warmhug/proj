@@ -33,6 +33,7 @@ async function renderMyNote() {
     evt.stopPropagation();
     evt.stopImmediatePropagation();
     renderItem();
+    window.getSelection()?.removeAllRanges();
   });
 }
 
@@ -142,9 +143,13 @@ async function renderBookmarks(bsData = [], topSites, extraData = []) {
   document.querySelector('#bookmarks').append(dumpTreeNodes(finalData));
   document.querySelector('#bookmarks').addEventListener('click', async (evt) => {
     if (evt.target?.tagName === 'A') {
+      const href = evt.target.getAttribute('href') || '';
+      if (!/^(https?|chrome|about):/.test(href)) {
+        return; // vscode-insiders:// 等外部协议走浏览器原生处理
+      }
       evt.preventDefault();
       await hl_utils.openUrl({
-        href: evt.target.getAttribute('href'),
+        href,
         target: evt.target.getAttribute('target') || '_blank',
       });
     }
@@ -152,12 +157,32 @@ async function renderBookmarks(bsData = [], topSites, extraData = []) {
 }
 
 ;(async function main() {
+
+  hl_utils.extControls('#extControls');
+
+  // 不能用 ~ 表示用户
+  const filePaths = [
+    // ['ss.yaml(clash-meta)', '/Users/hua/.config/clash.meta/ss.yaml'],
+    ['ss.yaml', '/Users/hua/.config/clash/ss.yaml'],
+    ['.zshrc', '/Users/hua/.zshrc'],
+    ['.zsh_history', '/Users/hua/.zsh_history'],
+    ['.npmrc', '/Users/hua/.npmrc'],
+    ['.gitconfig', '/Users/hua/.gitconfig'],
+    ['.gitconfig-github', '/Users/hua/.gitconfig-github'],
+    ['apache', '/etc/apache2/httpd.conf'],
+  ];
   const { bookmarkTreeNodes, topSites } = await hl_utils.getBookmarks();
   const ips = await hl_utils.getLocalIPs();
-  renderBookmarks(bookmarkTreeNodes?.[0].children, topSites, [{
-    title: `http://${ips[0]}`,
-    url: `http://${ips[0]}`,
-  }]);
+  renderBookmarks(bookmarkTreeNodes?.[0]?.children, topSites, [
+    {
+      title: `http://${ips[0]}`,
+      url: `http://${ips[0]}`,
+    },
+    ...filePaths.reverse().map(([fileName, filePath]) => ({
+      title: fileName,
+      url: `vscode-insiders://file${filePath}`,
+    }))
+  ]);
 
   await renderMyNote();
   await tuiEditor({ el: document.querySelector('#tuiEditor') })

@@ -10,86 +10,6 @@ const hl_uiUtils = {
     style.textContent = cssText;
     document.head.appendChild(style);
   },
-  logger: function () {
-    if (typeof console !== "undefined" && console.log) {
-      try {
-        console.log.apply(null, arguments);
-      } catch (error) {
-        // on Mobile maybe throw "TypeError: Illegal invocation"
-      }
-    }
-    var args = Array.prototype.slice.call(arguments);
-    var ele = document.getElementById("loger");
-    ele.style.cssText =
-      "position:fixed;z-index:99999;left:0;top:0;background:rgba(0,0,0,.5);color:#fff;padding:5px";
-    ele.innerHTML += "<br /><br />" + args.join(" ");
-  },
-  // MutationObserver  ResizeObserver  https://web.dev/i18n/en/resize-observer/
-  // 使用 Performance https://web.dev/i18n/en/cls/ 监测异步 js 延迟渲染的 dom 元素稳定出现时间，不准确。
-  // window.addEventListener('load', () => {
-  //   cls(() => {
-  //     // console.log('log cls', location.href, document.body.clientHeight, document.body.scrollHeight);
-  //   });
-  // });
-  cls: function (cb = () => {}) {
-    let clsValue = 0, clsEntries = [], sessionValue = 0, sessionEntries = [];
-    new PerformanceObserver((entryList) => {
-      for (const entry of entryList.getEntries()) {
-        if (!entry.hadRecentInput) {
-          const firstSessionEntry = sessionEntries[0];
-          const lastSessionEntry = sessionEntries[sessionEntries.length - 1];
-          if (sessionValue &&
-              entry.startTime - lastSessionEntry.startTime < 1000 &&
-              entry.startTime - firstSessionEntry.startTime < 5000) {
-            sessionValue += entry.value;
-            sessionEntries.push(entry);
-          } else {
-            sessionValue = entry.value;
-            sessionEntries = [entry];
-          }
-          if (sessionValue > clsValue) {
-            clsValue = sessionValue;
-            clsEntries = sessionEntries;
-            cb();
-          }
-        }
-      }
-    }).observe({type: 'layout-shift', buffered: true});
-  },
-  copyStr: function (event) {
-    // <textarea></textarea>
-    var copyTextarea = document.querySelector('textarea');
-    copyTextarea.select();
-    try {
-      var successful = document.execCommand('copy');
-      console.log('Copying command ' + successful ? 'successful' : 'unsuccessful');
-    } catch (err) {
-      console.log('unable to copy');
-    }
-  },
-  // 检测并等待飞书文档的标题出现
-  feishuDocsJs: function () {
-    const checkEle = (selector, cb = () => {}) => {
-      let ele, timeout = 8000, startTime = Date.now();
-      const check = () => {
-        ele = document.querySelector(selector);
-        if (!ele && Date.now() - startTime < timeout) {
-          setTimeout(check, 200);
-        } else if (ele) {
-          cb(ele);
-        }
-      };
-      check();
-    };
-    if (window !== top) {
-      checkEle('.suite-title-input', (ele) => {
-        window.postMessage(JSON.stringify({
-          _url: location.href,
-          title: ele.innerHTML,
-        }), '*');
-      });
-    }
-  },
   // createSearchSwitch('https://www.google.com/search?q=ss&sca_esv=bb');
   // createSearchSwitch('https://bing.com/search?q=js&ac=b')
   // createSearchSwitch('https://www.baidu.com/s?wd=js')
@@ -292,98 +212,6 @@ const hl_uiUtils = {
       openState,
     }
   },
-  /*
-  使用 html modal 元素写一个类似 bootstrap 的 modal 功能，抽象成 js 组件、把 css 注入进去。
-  把类改为使用函数写法。
-  防止多次调用时，多次生成样式和元素。
-  返回 打开 关闭 toggleModal 的函数。
-  把 openModalBtn 元素放到 js 里。
-  把 modal-content 和 close-btn 也放到 js 里去。
-  2024-06
-  */
-  modalGpt: function () {
-    let modalsInitialized = new Set();  // 用 Set 来标记已经初始化的 modal
-    const defaultContainer = document.body;
-    const self = this;
-    function createModal(modalId, {
-      container = defaultContainer, title = '', content = '',
-      onOpen = () => {}, onClose = () => {},
-    }) {
-      // 防止同一个 modal 被多次初始化
-      if (modalsInitialized.has(modalId)) {
-        return;
-      }
-      const html = `
-      <dialog id="${modalId}">
-        <div class="modal-header">
-          <h3>${title}</h3>
-          <span class="close-btn">&times;</span>
-        </div>
-        <div class="modal-content">${content}</div>
-      </dialog>
-      `;
-      let newContainer = container;
-      if (container === defaultContainer) {
-        newContainer = document.createElement('div');
-        defaultContainer.appendChild(newContainer);
-      }
-      newContainer.innerHTML = html;
-      self.injectStyles(`
-        dialog {
-          position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          border: none;
-          padding: 20px;
-          background-color: white;
-          border-radius: 8px;
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-          width: 80%;
-          max-width: 500px;
-        }
-        dialog::backdrop {
-          background-color: rgba(0, 0, 0, 0.5);
-        }
-        .modal-content {
-          position: relative;
-        }
-        .close-btn {
-          position: absolute;
-          top: 10px;
-          right: 15px;
-          font-size: 24px;
-          cursor: pointer;
-        }
-      `, modalId);
-      const dialog = newContainer.querySelector('dialog');
-      const closeButton = newContainer.querySelector('close-btn');
-      closeButton.addEventListener('click', () => {
-        dialog.close();
-        onClose();
-      });
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) {
-          dialog.close();
-          onClose();
-        }
-      });
-      modalsInitialized.add(modalId);  // 标记该 modal 已经初始化
-      // 返回的控制 Modal 的函数
-      return {
-        openModal: () => dialog.show(),
-        closeModal: () => dialog.close(),
-        toggleModal: () => {
-          if (dialog.open) {
-            dialog.close();
-          } else {
-            dialog.show();
-          }
-        }
-      };
-    }
-    return createModal;
-  },
   confirm: function (html = '', closeTime = 0) {
     // 原生 alert confirm 框 能显示的 字符数量 较少
     let [res, rej] = []
@@ -424,34 +252,6 @@ const hl_uiUtils = {
       document.body.appendChild(container);
     }
     return promise;
-  },
-  // ulList([{ text: 'test', onClick: () => {}, onClose: () => {} }], document.body, true)
-  ulList: (listData, container, showClose = true) => {
-    const ulList = container || document.createElement('div');
-    listData.forEach((item, index) => {
-      const li = document.createElement('span');
-      li.textContent = item.text;
-      li.style.cssText = 'display: inline-block; margin: 6px 4px; padding: 2px 8px;';
-      const deleteBtn = document.createElement('b');
-      deleteBtn.style.cssText = 'cursor: pointer; color: gray; margin-left: 6px; font-size: 12px; vertical-align: top';
-      deleteBtn.innerHTML = '&times;';
-      deleteBtn.onclick = () => {
-        item?.onClose(index);
-      };
-      if (showClose) {
-        li.appendChild(deleteBtn);
-      }
-      li.onclick = () => {
-        li.parentNode.querySelectorAll('span').forEach(item => {
-          console.log(item.textContent);
-          item.style.background = null;
-        });
-        li.style.background = '#bee5be';
-        item?.onClick(index);
-      };
-      ulList.appendChild(li);
-    });
-    return ulList;
   },
   // 双击事件 被 选中 文字占用，这里实现三击事件
   addTripleClickEvent: function (element, callback, timeout = 500) {
@@ -518,42 +318,71 @@ const hl_uiUtils = {
       await hl_utils.setStorage({ hl_other_sideWidth: saveWidth });
     }
   },
-  createIframe: function () {
-    const defaultHtml = `<!DOCTYPE html><html>
-    <head><meta charset="utf-8" /></head>
-    <body>default...</body>
-    </html>`;
-    const ifrElement = document.createElement('iframe');
-    function writeContent(finalHtml = defaultHtml) {
-      const ifaDom = ifrElement.contentDocument || ifrElement.contentWindow?.document;
-      if (!ifaDom) {
-        return;
-      }
-      ifaDom.open();
-      // console.log('log finalHtml: ', finalHtml);
-      // 向 iframe 元素里写入 html
-      ifaDom.write(finalHtml);
-      ifaDom.close();
-    }
-    // document.body.appendChild(ifrElement);
-    // 注意: 需要先插入文档, 才能操作
-    // writeContent(finalHtml);
-    return { ifrElement, defaultHtml, writeContent };
-  },
-  createDomByStr: function (
-    htmlString = '<p>Hello, World!</p>',
-  ) {
-    const tempElement = document.createElement('div');
-    tempElement.innerHTML = htmlString;
-    const ele = tempElement.firstChild; // 获取第一个 div 元素
-    // console.log('log ele: ', ele);
-    return ele;
-  },
   createBtn: function(txt = '', clickFn = async () => {}) {
     const btn = document.createElement('button');
     btn.innerHTML = txt;
     btn.addEventListener('click', clickFn);
     return btn;
+  },
+  // 扩展控制条: native 命令走 sendNativeMessage, tabs 操作走 runtime.sendMessage
+  // hl_utils.extControls('#extControls') / hl_utils.extControls({ mount: document.body })
+  extControls: function (arg) {
+    const self = this;
+    const mount = arg?.mount ?? arg;
+    const container = typeof mount === 'string' ? document.querySelector(mount) : mount;
+    if (!container) {
+      return;
+    }
+    this.injectStyles(`
+      .hl-ext-controls {
+        display: flex;
+        align-items: center;
+        margin: 5px 0;
+        button {
+          margin-left: 8px;
+          font-size: 12px;
+          border: 1px solid #eee;
+          cursor: pointer;
+          background: transparent;
+        }
+      }
+    `);
+    const cmdTips = {
+      whistle: `<div>用法: w2 start/restart; 使用 chrome omega 插件 配置 Server 127.0.0.1 Port: 8899
+        <a href="http://127.0.0.1:8899" target="_blank">规则配置</a>
+        <a href="https://github.com/avwo/whistle" target="_blank">文档</a></div>`,
+      'top-kill': `<div>重启电脑查看 ps aux | grep ttyd</div>`,
+    };
+    const dealRes = (res, tip) => {
+      if (res || tip) {
+        self.confirm(`${tip ?? ''}<pre>${JSON.stringify(res, null, 2)}</pre>`);
+      }
+    };
+    const nativeCmd = async (message) => {
+      dealRes(await hl_utils.sendNativeMessage(message), cmdTips[message]);
+    };
+    const extCmd = async (msg) => {
+      if (!chrome?.runtime?.id) {
+        self.confirm('需要 Chrome 扩展环境');
+        return;
+      }
+      dealRes(await chrome.runtime.sendMessage(msg));
+    };
+    const btns = [
+      // ['重载tab', () => extCmd({ action: 'reloadTabs' })],
+      // ['刷新所有tabs', () => extCmd({ action: 'reloadTabs', reloadTabsAll: true })],
+      ['top', () => nativeCmd('top')],
+      ['top-kill', () => nativeCmd('top-kill')],
+      ['系统代理', () => nativeCmd('openMacConfig')],
+      ['no_proxy', () => nativeCmd('no_proxy')],
+      ['company', () => nativeCmd('company')],
+      ['clash', () => nativeCmd('clash')],
+      ['whistle', () => nativeCmd('whistle')],
+    ];
+    const wrapper = document.createElement('div');
+    wrapper.className = 'hl-ext-controls';
+    btns.forEach(([txt, fn]) => wrapper.appendChild(self.createBtn(txt, fn)));
+    container.appendChild(wrapper);
   },
 };
 
@@ -994,7 +823,7 @@ const hl_chromeUtils = {
         console.log('sendNativeMessage 接收到消息:', response);
       } catch (error) {
         console.log('sendNativeMessage error: ', error, error.name);
-        response = { code: '304', error: error.message };
+        response = { code: '304', error: chrome?.runtime?.id ? error.message : '需要 Chrome 扩展环境' };
       }
       return response;
       connect('a_sh_nm');
@@ -1008,6 +837,9 @@ const hl_chromeUtils = {
   },
   // 检测 url 对应的 tab ，如果不存在 则创建，如果存在 则 reload 激活，并轮询获得网页 loaded 状态
   createOrUpdateTab: async (targetUrl, strictMatch = fasle) => {
+    // url 相同或只是 origin-pathname 相同 hl_utils.compareUrl
+    // 如果 url 里含有 #xxx 则 匹配不到
+    // const tabs = await chrome.tabs.query({ url: ['',''] });
     // 'chrome-extension://kafpfdegkmheageeldelgnnkegpkbpca/blank.html' can't be query. 比如 chrome://newtab/
     const tabs = await chrome.tabs.query({});
     let targetTab = tabs.find((tab) => {
@@ -1108,6 +940,36 @@ const hl_chromeUtils = {
         chrome.tabs.reload(tab.id);
       });
     }
+  },
+  // 创建新窗口, 默认先移除已存在的 popup 类型窗口
+  // url 支持字符串或字符串数组(打开多个 tab)
+  createWindow: async function ({
+    url = 'https://google.com',
+    type = 'popup',
+    focused = true,
+    left = 120, top = 20, width = 400, height = 600,
+    removeExist = true,
+    updateOpts = { drawAttention: true, top: 0, left: 0 },
+  } = {}) {
+    if (removeExist) {
+      const winds = await chrome.windows.getAll();
+      winds.forEach(win => {
+        if (win.type === 'popup') {
+          chrome.windows.remove(win.id);
+        }
+      });
+      console.log('log winds: ', winds);
+    }
+    // state: 'fullscreen' 等更多配置参考 chrome.windows.create
+    const wind = await chrome.windows.create({ url, type, focused, left, top, width, height });
+    console.log('log wind: ', wind);
+    await hl_utils.sleep(200);
+    let result = wind;
+    if (updateOpts) {
+      // 在 macOS 上, 延时修改 窗口位置 才能有效.
+      result = await chrome.windows.update(wind.id, updateOpts);
+    }
+    return result;
   },
   // <a href="https://x.com">x</a>
   // <a href="chrome://settings/system">chrome</a>

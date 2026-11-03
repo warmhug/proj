@@ -67,6 +67,8 @@ dealMsg() {
   # https://stackoverflow.com/a/51551525/2190503
 
   if [[ "$msg_command" == "top" ]]; then
+    echo "aa"
+    # osascript -e 'activate app "Safari"'
     open -a "Google Chrome" "http://localhost:7681/?disableLeaveAlert=true&arg=/Users/hua/.zshrc&arg=top"
     log_command "echo '进程信息:' && ps -ef | grep ttyd"
   elif [[ "$msg_command" == "top-kill" ]]; then
@@ -77,9 +79,6 @@ dealMsg() {
   elif [[ "$msg_command" == "getNote" ]]; then
     note_cont=$(cat $note_file)
     hl_output='{"code": "200", "content": '$note_cont'}'
-  elif [[ "$msg_command" == "clash_opt" ]]; then
-    echo "aa"
-    osascript -e 'activate app "Safari"'
   elif [[ "$msg_command" == "clash" ]]; then
   # bypassdomains 和 clash rule 哪个优先？
   local bypassdomains="127.0.0.1,localhost,gateway.icloud.com,gateway.icloud.com.cn,\

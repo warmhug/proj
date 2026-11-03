@@ -978,17 +978,6 @@ https://chatgpt.com/share/6742e267-f3a0-8008-bda3-6b1b6bbce601
 
 ## macOS
 
-https://github.com/PasteBar/PasteBarApp
-https://github.com/hkdobrev/cleanmac
-
-https://apps.apple.com
-https://music.apple.com
-`shortcuts run 获取时间` https://support.apple.com/en-gb/guide/shortcuts-mac/apd455c82f02/mac
-
-截图: command + shift + 4 (3全屏) 录屏: command + shift + 5
-批量修改图片 宽或高最大值(保持宽高比) `sips -Z 1600 *.jpg`
-
------- 设置
 - 点击和手势: 触控板。1 勾选 “轻点来点按” 2 启用词典：查询与数据检测器 - 选择三指轻点 3 更多手势 - 应用Expose。
 - 三指拖移窗口: 辅助功能 -> 鼠标与触控板 -> 触控板选项 -> 启用拖移 -> 三指拖移。
 - 触发角: 调度中心 -> 触发角 (左上角:启动台, 左下角:显示器睡眠, 右上角:调度中心, 右下角:桌面)。
@@ -1009,8 +998,18 @@ https://music.apple.com
 - 查看ip地址: 设置 - wifi - 详细信息。
 - m1 外接显示器分辨率低: 显示器 -> 按住 Option 键的同时点击“缩放”。
 - 关闭 sip 关机、按住电源键(非m1按下`Cmd R`) 选择实用工具->终端 `csrutil disable` 查看状态 `csrutil status`
+- `shortcuts run 获取时间` https://support.apple.com/en-gb/guide/shortcuts-mac/apd455c82f02/mac
+- https://apps.apple.com  https://music.apple.com
+
+截图: command + shift + 4 (3全屏) 录屏: command + shift + 5
+批量修改图片 宽或高最大值(保持宽高比) `sips -Z 1600 *.jpg`
 
 ```sh
+# Intel版 Mac 软件标识为 darwin-x64 或 x86_64 或 amd64 (Intel 和 AMD 公司的处理器)
+# Apple Silicon 属于ARM架构，软件标识为 darwin-arm64 或 aarch64 (ARM公司 被软银收购)
+uname -a  # 查看处理器架构 -m -s
+system_profiler SPHardwareDataType  # 硬件信息
+
 # 查看计算机名称: 设置 - General - About - name
 # 查看本地主机名: 设置 - General - Sharing - Local hostname
 scutil --get ComputerName  # 电脑名修改后, Local hostname 也会跟随自动修改
@@ -1022,11 +1021,6 @@ sudo spctl --master-disable # 系统升级后 需要重新执行 执行完成"�
 
 xcode-select --install  # 安装 git gcc
 pmset noidle # 阻止电脑睡眠 同时按住 shift、control、电源键，关闭显示器
-
-# Intel版 Mac 软件标识为 darwin-x64 或 x86_64 或 amd64 (Intel 和 AMD 公司的处理器)
-# Apple Silicon 属于ARM架构，软件标识为 darwin-arm64 或 aarch64 (ARM公司 被软银收购)
-uname -a  # 查看处理器架构 -m -s
-system_profiler SPHardwareDataType  # 硬件信息
 
 # defaults read 查看系统设置
 defaults write com.apple.screencapture type jpg
@@ -1042,10 +1036,7 @@ defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 # Apply the settings
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-```
 
-LaunchAgents
-```sh
 launchctl load/unload ~/Library/LaunchAgents/com.hua.autorun.plist  # 加载卸载 plist 文件
 launchctl list | grep com.hua.autorun  # 验证是否运行
 ```
@@ -1091,6 +1082,7 @@ https://videocompressors.com/
 https://online-audio-converter.com/
 https://archive.org/web
 
+系统清理 https://github.com/tw93/Mole
 屏幕共享 https://github.com/tonghohin/screen-sharing
 虚拟显示器 https://github.com/Stengo/DeskPad
 变暗显示器 https://github.com/MonitorControl/MonitorControl
@@ -1101,7 +1093,7 @@ https://archive.org/web
 - 需要保存为书签 `javascript:(function(){var baseUrl="https://web.archive.org/web/*/",urlmod=document.URL;window.location.href=baseUrl+urlmod;}());`
 
 基础: AppCleaner / Unarchiver / Clipy (crosspaste) / xnip snipaste lightshot (snip) / licecap (kap gifify) / UPDF(pdf编辑) / ngrok inlets(GitHub)
-效率: HazeOver / MonitorControl
+效率: LockAudio / HazeOver / MonitorControl
 下载: webtorrent-desktop / NeatDownloadManager / cobalt / fastdownload
 
 图像视频: HandBrake / Movist (IINA) / any-video-converter / XnConvert(图像处理) / ExifRenamer(重命名图片) / ExifTool exifr / MKVToolnix(mkv字幕抽取) / perian(QuickTime 插件) / aria2
@@ -2032,6 +2024,10 @@ export https_proxy=http://192.168.64.1:7890 http_proxy=http://192.168.64.1:7890 
 
 ## mobile / win
 
+
+
+小米手机上有类似 macos LockAudio 的软件吗, 用来控制输入声音不走耳机但输出走耳机.
+2026-10-15
 
 mac 电脑连接了公司的 WiFi 网络, 手机不方便连接, 怎么使用 mac 的网络?
 2026-04-15

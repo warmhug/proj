@@ -12,10 +12,6 @@ popup.html 配置
 ```json
 {
   "hl_page_ext_index": "chrome-extension://kafpfdegkmheageeldelgnnkegpkbpca/index.html",
-  "hl_tabs_saved": [
-    "https://x.com",
-    "http://warmhug.github.io/"
-  ]
 }
 ```
 
@@ -39,6 +35,55 @@ Chrome Native Messaging 使用 bash 文件的 shebang 地址有问题，怎么�
 ...
 豆包+通义千问: 使用 yq 判断 如果rules 里不存在 aaa，则前置插入aaa
 2024-06
+
+
+### 2025 历史代码
+
+```js
+hl_utils.getCookies();
+
+const manifest = chrome.runtime.getManifest()
+console.log('log manifest.commands: ', manifest.commands);
+
+// 注意 proxy 设置，以最后一个扩展的设置生效
+// https://developer.chrome.com/docs/extensions/reference/api/types#type-ChromeSetting
+chrome.proxy.settings.onChange.addListener(evt => {
+  console.log('chrome.proxy.settings.onChange: ', evt);
+});
+
+await hl_utils.sendNativeMessage('nativeCmd', 'open /Users/hua/.config/clash');
+await hl_utils.sendNativeMessage('nativeCmd', 'code --new-window /Users/hua/.nvm/versions/node');
+
+// manifest.json - content_scripts - js
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    const { hl_videoSpeed = 2 } = await hl_utils.getStorage();
+    // 很多网站内的视频、是以 iframe 形式嵌入 Twitter 或 视频网站 的视频
+    await hl_utils.videoSpeedController(hl_videoSpeed, async (speed) => {
+      await hl_utils.setStorage({ hl_videoSpeed: speed });
+    });
+    hl_utils.addTripleClickEvent(document, async (evt) => {
+      console.log('log Triple click evt: ', evt);
+      // await chrome.runtime.sendMessage({ action: 'openPopup' });
+    }, 400);
+  }, 1000);
+});
+
+chrome.tabs.captureVisibleTab((dataUrl) => {
+  const url = dataUrl.replace(/^data:image\/[^;]+/, 'data:application/octet-stream;headers=Content-Disposition%3A%20attachment%3B%20image.png;');
+  hl_utils.downloadBase64File(url);
+});
+
+// 电源模式 防止休眠或屏幕关闭 https://chrome.google.com/webstore/detail/keep-computer-awake-for-a/imbpigcghoambmanjekibelfjemnnool
+// https://developer.chrome.com/docs/extensions/reference/api/power
+chrome.power.requestKeepAwake('display' || 'system');
+chrome.power.releaseKeepAwake();
+
+const localStorage = await hl_utils.getStorage(null, false);
+const syncStorage = await hl_utils.getStorage(null);
+console.log('localStorage: ', localStorage);
+console.log('syncStorage: ', syncStorage);
+```
 
 
 ### 2025-06 企业策略
@@ -224,6 +269,14 @@ chrome.tabs.create({ url: chrome.runtime.getURL('options.html') });
 
 
 ### 2022-09~11
+
+在 manifest 的 content_scripts 里设置 "world": "MAIN", 不起作用。
+content_scripts 是独立环境执行，在注入的 content_script.js 里修改页面本来的 window 对象无效
+https://developer.chrome.com/docs/extensions/mv3/content_scripts/#isolated_world
+https://stackoverflow.com/questions/9515704
+https://stackoverflow.com/questions/12395722
+https://developer.mozilla.org/en-US/docs/Web/API/Window
+不能注入 content_scripts 的地方: 插件内的 html 文件， 动态页面 data:text/html,<html>Hello, World!</html>
 
 开发时生成固定的 [extension_id](https://stackoverflow.com/questions/21497781)、
 [crxviewer](https://robwu.nl/crxviewer/)，在不同电脑上安装、打开`chrome://sync-internals/`搜 `hl_` 验证结果。

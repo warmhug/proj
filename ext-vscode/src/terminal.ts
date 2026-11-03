@@ -14,14 +14,29 @@ interface TerminalConfig {
   color?: string;
 }
 
-// 获取所有具有指定名称的活动终端实例
-async function getTerminalsByName(name: string): Promise<Terminal[]> {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve(
-        window.terminals.filter(terminal => terminal.name === name)
-      );
-    }, 100); // 等待一段时间让终端准备好
+async function disposeAllTerminals(timeout = 3000): Promise<void> {
+  const terminals = [...window.terminals];
+  if (terminals.length === 0) {
+    return;
+  }
+  const pending = new Set<Terminal>(terminals);
+  await new Promise<void>(resolve => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const disposable = window.onDidCloseTerminal(closed => {
+      pending.delete(closed);
+      if (pending.size === 0) {
+        if (timer) {
+          clearTimeout(timer);
+        }
+        disposable.dispose();
+        resolve();
+      }
+    });
+    timer = setTimeout(() => {
+      disposable.dispose();
+      resolve();
+    }, timeout);
+    terminals.forEach(terminal => terminal.dispose());
   });
 }
 
@@ -59,16 +74,8 @@ async function terminal() {
   // createOutputChannel({
 	// 	content: `terminalConfigs ` + JSON.stringify(terminalConfigs, null, 2),
 	// });
-  // 先关闭 已有的 相同名称的终端
-  const disposeFn = async (config: TerminalConfig) => {
-    const existingTerminals = await getTerminalsByName(config.name);
-    for (const item of existingTerminals) {
-      // window.showInformationMessage(`exist: ${item.name}`);
-      await item.dispose();
-    }
-  };
-  await iteration(terminalConfigs, disposeFn, disposeFn);
-  // await sleep(1000);
+  // 先关闭所有已打开的终端，再统一新建
+  await disposeAllTerminals();
   await iteration(
     terminalConfigs,
     async (config: TerminalConfig) => {
@@ -85,6 +92,9 @@ export function activate(context: ExtensionContext) {
   // terminal();
   context.subscriptions.push(commands.registerCommand('warmhug.terminalInit', () => {
     terminal();
+  }));
+  context.subscriptions.push(commands.registerCommand('warmhug.terminalCloseAll', () => {
+    disposeAllTerminals();
   }));
 }
 
