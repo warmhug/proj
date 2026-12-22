@@ -96,7 +96,7 @@ async function tuiEditor({ el }) {
     linkAttributes: { target: '_blank' },
     toolbarItems: [['italic', 'strike', 'hr', 'ul', 'ol'], ['table', 'image', 'link']],
     // height: readonly ? '450px' : '800px',
-    height: '800px',
+    height: '100%',
     events: {
       // change keyup 区别
       keyup: async () => {
@@ -112,16 +112,12 @@ async function tuiEditor({ el }) {
   }, 100);
 
   // 双击打开链接
-  el.addEventListener('dblclick', async (evt) => {
-    console.log('log tuiInst.isWysiwygMode(): ', tuiInst.isWysiwygMode?.());
-    if (evt?.target?.tagName === 'A' && evt?.target?.href) {
+  el.addEventListener('dblclick', (evt) => {
+    const href = evt?.target?.href;
+    if (evt?.target?.tagName === 'A' && /^https?:/.test(href || '')) {
       evt.preventDefault();
       evt.stopPropagation();
-      await hl_utils.openUrl({
-        // href: evt?.target?.innerText,
-        href: evt?.target?.href,
-        target: '_blank'
-      });
+      window.open(href, '_blank');
     }
   });
 }
@@ -142,16 +138,22 @@ async function renderBookmarks(bsData = [], topSites, extraData = []) {
   const { dumpTreeNodes } = hl_utils.createTreeDom();
   document.querySelector('#bookmarks').append(dumpTreeNodes(finalData));
   document.querySelector('#bookmarks').addEventListener('click', async (evt) => {
+    // <a href="https://x.com">x</a>
+    // <a href="chrome://settings/system">chrome</a>
+    // <a href="vscode-insiders://file/Users/hua/.zshr">zshr</a>
     if (evt.target?.tagName === 'A') {
       const href = evt.target.getAttribute('href') || '';
       if (!/^(https?|chrome|about):/.test(href)) {
         return; // vscode-insiders:// 等外部协议走浏览器原生处理
       }
       evt.preventDefault();
-      await hl_utils.openUrl({
-        href,
-        target: evt.target.getAttribute('target') || '_blank',
-      });
+      // 协议是 chrome 开头 使用 chrome api 打开, 否则 window.open
+      if (href.startsWith('chrome')) {
+        const curTab = await hl_utils.getCurTab();
+        chrome.tabs.create({ index: curTab.index + 1, url: href });
+      } else {
+        window.open(href, '_blank');
+      }
     }
   });
 }

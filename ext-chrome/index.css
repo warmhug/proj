@@ -1,5 +1,12 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
 body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
   /* background-image: url(https://gw.alipayobjects.com/zos/rmsportal/RxMbdtGwmMUIVsXRiLyJ.jpg); */
   background-image: url(./assets/bg.jpg);
   background-size: cover;
@@ -75,8 +82,10 @@ a {
   display: flex;
   position: relative;
   margin: 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 32px);
+  margin-bottom: 8px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   .urls-wrap {
     padding: 4px 0;
     margin-bottom: 4px;
@@ -84,7 +93,22 @@ a {
   }
   .major {
     flex: 1;
+    min-width: 0;
     background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+#iframes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  .iframe-wrap {
+    flex: 1;
+    min-height: 0;
   }
 }
 
@@ -114,6 +138,7 @@ a {
 }
 
 #tuiEditor {
-  resize: vertical;
+  flex: 1;
+  min-height: 0;
   overflow: auto;
 }

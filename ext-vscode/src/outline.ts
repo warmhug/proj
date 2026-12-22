@@ -4,49 +4,84 @@ import type { ExtensionContext } from 'vscode';
 
 // 给 .txt 文件添加侧边栏大纲视图, 类似 markdown 文件的效果
 
+interface Heading {
+  line: number;
+  kind: 'parent' | 'child';
+  name: string;
+  selection: vscode.Range;
+}
+
 class MyConfigDocumentSymbolProvider implements vscode.DocumentSymbolProvider {
   public provideDocumentSymbols(
     document: vscode.TextDocument,
     token: vscode.CancellationToken
-  ): Promise<vscode.DocumentSymbol[]> {
-    return new Promise((resolve, reject) => {
-      const symbols: vscode.DocumentSymbol[] = [];
-      let parentSymbol: vscode.DocumentSymbol | null = null;
+  ): vscode.DocumentSymbol[] {
+    // 标题标记：连续的 = 或 - 至少 4 个；= 为父级, - 为子级
+    const headings: Heading[] = [];
 
-      for (let i = 0; i < document.lineCount; i++) {
-        const line = document.lineAt(i);
+    for (let i = 0; i < document.lineCount; i++) {
+      const text = document.lineAt(i).text;
+      const match = /^(={4,}|-{4,})(.*)$/.exec(text);
+      if (!match) {
+        continue;
+      }
 
-        if (line.text.startsWith('===')) {
-          // 创建一个新的父 symbol
-          parentSymbol = new vscode.DocumentSymbol(
-            line.text.replaceAll('=', '').trim() || 'Unnamed',
-            '',
-            vscode.SymbolKind.Module,
-            line.range,
-            line.range
-          );
-          symbols.push(parentSymbol);
-        } else if (line.text.startsWith('----')) {
-          // 检查 parentSymbol 是否存在，以及行是否仅包含 "---"
-          if (parentSymbol) {
-            const childText = line.text.replaceAll('-', '').trim();
-            if (childText) {  // 确保生成的 symbol 名称不为空
-              const childSymbol = new vscode.DocumentSymbol(
-                childText,
-                '',
-                vscode.SymbolKind.Namespace,
-                line.range,
-                line.range
-              );
-              // 在父 symbol 下添加子 symbol
-              parentSymbol.children.push(childSymbol);
-            }
-          }
+      const name = match[2].trim();
+      if (!name) {
+        continue;
+      }
+
+      // selectionRange 只覆盖标题文字, 点击时精确跳到标题
+      const start = text.indexOf(name);
+      headings.push({
+        line: i,
+        kind: match[1][0] === '=' ? 'parent' : 'child',
+        name,
+        selection: new vscode.Range(i, start, i, start + name.length),
+      });
+    }
+
+    const symbols: vscode.DocumentSymbol[] = [];
+    const lastLine = document.lineCount - 1;
+
+    for (let h = 0; h < headings.length; h++) {
+      const cur = headings[h];
+
+      // range 覆盖整段: 到下一个同级标题前一行 (父级被子标题延续)
+      let endLine = lastLine;
+      for (let n = h + 1; n < headings.length; n++) {
+        const next = headings[n];
+        if (cur.kind === 'child' || next.kind === 'parent') {
+          endLine = next.line - 1;
+          break;
         }
       }
 
-      resolve(symbols);
-    });
+      const symbol = new vscode.DocumentSymbol(
+        cur.name,
+        '',
+        cur.kind === 'parent' ? vscode.SymbolKind.Module : vscode.SymbolKind.Namespace,
+        new vscode.Range(cur.line, 0, endLine, document.lineAt(endLine).text.length),
+        cur.selection
+      );
+
+      if (cur.kind === 'parent') {
+        symbols.push(symbol);
+      } else if (symbols.length) {
+        symbols[symbols.length - 1].children.push(symbol);
+      }
+    }
+
+    // 兜底: 保证子节点 range 被父节点 range 包含
+    for (const parent of symbols) {
+      for (const child of parent.children) {
+        if (child.range.end.isAfter(parent.range.end)) {
+          child.range = new vscode.Range(child.range.start, parent.range.end);
+        }
+      }
+    }
+
+    return symbols;
   }
 }
 

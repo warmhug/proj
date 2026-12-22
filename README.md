@@ -2141,7 +2141,7 @@ brew install android-platform-tools  # 安装 adb
 # 无线连接: --tcpip=10.94.62.181 如果ip正确但也连不上 删掉ip 插上线. 插入usb线时、先设置无线连接，之后不用插入usb线、通过具体ip地址链接
 # 从电脑 拖文件进scrcpy 背后调用 adb push (所以不能反向)
 # ctrl p(开电源) o(屏幕关+shift开) h(主屏幕) b(返回) ↑(音量) nn(通知/设置) c/v(剪贴板同步)
-# 使用电脑键盘: --keyboard=uhid 先运行 再打开手机设置 更多设置 > 语言与输入法 > 键盘鼠标触控板 > 使用屏幕键盘 关掉.
+# 使用电脑键盘: --keyboard=uhid 先运行 再打开手机设置 更多设置 > 语言与输入法 > 键盘鼠标触控板 > 使用屏幕键盘 关掉. 但 uhid 会导致 android Activity 重建 让页面刷新/播放视频断链 等.
 # 固定位置: --always-on-top --window-borderless --window-x=2 --window-y=40 --window-width=400
 # 提高性能: --max-fps 15 , -b2M == --bit-rate 2M , -m1024 == --max-size 1024
 scrcpy --shortcut-mod=lctrl --show-touches --stay-awake -m1024 -b2M

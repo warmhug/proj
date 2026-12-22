@@ -971,27 +971,6 @@ const hl_chromeUtils = {
     }
     return result;
   },
-  // <a href="https://x.com">x</a>
-  // <a href="chrome://settings/system">chrome</a>
-  // aEle.addEventListener('click', openUrl);
-  // 协议是 chrome 开头 使用 chrome api 打开, 否则是否 window.open
-  openUrl: async function ({ href, target }) {
-    if (!href) {
-      return;
-    }
-    // target="_blank|_self|_parent|_top|framename"
-    // 如果 href 里的 & 号被转义, 使用 window.open();  window.location.href = ; 都不行 chrome.tabs.create 可行
-    const url = href;
-    if (url.startsWith('chrome')) {
-      const curTab = await this.getCurTab();
-      target === '_blank' ?
-        // chrome.tabs.create({ url })
-        chrome.tabs.create({ index: curTab.index + 1, url })
-        : chrome.tabs.update({ url });
-    } else {
-      target === '_blank' ? window.open(url) : location.href = url;
-    }
-  },
   getCookies: async function (domain) {
     if (!domain) {
       const curTab = await this.getCurTab();
@@ -1009,7 +988,7 @@ const hl_chromeUtils = {
     return { bookmarkTreeNodes, topSites };
   },
   // 使用 chrome 收藏夹数据, 生成 dom 元素
-  createTreeDom: function () {
+  createTreeDom: function ({ folderSvg = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iIzQyODVGNCI+PHBhdGggZD0iTTIwIDZoLThsLTItMkg0Yy0xLjEgMC0xLjk5LjktMS45OSAyTDIgMThjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0wIDEySDRWOGgxNnYxMHoiLz48L3N2Zz4=' } = {}) {
     /*
     dumpTreeNodes([
       { "id": "21", "parentId": "1", "title": "Bookmarks", "url": "chrome://bookmarks/"
@@ -1058,12 +1037,16 @@ const hl_chromeUtils = {
         if (bookmarkNode.url) {
           anchor.setAttribute('href', bookmarkNode.url);
         }
-        const folderSvg = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0iIzQyODVGNCI+PHBhdGggZD0iTTIwIDZoLThsLTItMkg0Yy0xLjEgMC0xLjk5LjktMS45OSAyTDIgMThjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0wIDEySDRWOGgxNnYxMHoiLz48L3N2Zz4=';
         // chrome://bookmarks 打开控制台 查找文件夹图标 chrome://bookmarks/images/folder_open.svg
-        const iconUrl = bookmarkNode.url ? chrome?.runtime?.getURL(`_favicon/?pageUrl=${bookmarkNode.url}`) ?? folderSvg : folderSvg;
+        let iconUrl = '';
+        if (!bookmarkNode.url) {
+          iconUrl = folderSvg;
+        } else {
+          iconUrl = chrome?.runtime?.getURL(`_favicon/?pageUrl=${bookmarkNode.url}`) ?? '';
+        }
         anchor.setAttribute('title', bookmarkNode.title);
         // anchor.setAttribute('target', '_blank');
-        anchor.innerHTML = `<img src="${iconUrl}" />${formatTitle}`;
+        anchor.innerHTML = `${iconUrl ? `<img src="${iconUrl}" />` : ''}${formatTitle}`;
       }
       // console.log('bookmarkNode.title', bookmarkNode.title, bookmarkNode.children);
       var li = document.createElement(bookmarkNode.title ? 'li' : 'div');

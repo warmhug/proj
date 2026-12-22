@@ -28,6 +28,7 @@ hl_setAlias() {
 }
 hl_setAlias
 
+# 用法: scr [scrcpy 额外参数...], 如 scr --keyboard=uhid --always-on-top
 scr() {
   toggle() {
     osascript -e 'tell application "System Events" to keystroke "d" using {control down, command down, option down}'
@@ -43,7 +44,7 @@ scr() {
   adb shell settings put system screen_brightness 3
 
   set -x
-  scrcpy --shortcut-mod=lctrl --show-touches --stay-awake -m1024 -b2M --window-x=0 --window-y=90 --window-width=250 --keyboard=uhid
+  scrcpy --shortcut-mod=lctrl --show-touches --stay-awake -m1024 -b2M --no-audio --max-fps=30 --window-x=0 --window-y=90 --window-width=250 "$@"
   set +x
 }
 

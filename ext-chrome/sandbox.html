@@ -4,6 +4,26 @@
   <meta charset="utf-8" />
   <base target="_blank" />
   <link rel="stylesheet" href="./assets/toastui-editor.min.css">
+  <style>
+    .toastui-editor-contents {
+      font-size: 16px;
+    }
+    .hl-outline {
+      position: fixed; right: 4px; top: 4px; z-index: 9988; opacity: 0.3;
+      max-height: 90vh; max-width: 300px; overflow-y: auto;
+      background: #fff; border: 1px solid #eee; padding: 4px 8px; font-size: 13px;
+    }
+    .hl-outline:hover {
+      opacity: 1;
+    }
+    .hl-outline-item {
+      cursor: pointer; line-height: 1.8;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hl-outline-item:hover {
+      background: #f5f5f5;
+    }
+  </style>
 </head>
 <body>
   <div id="tuiEditor"></div>
@@ -22,7 +42,8 @@
     };
     const res = await Promise.all([
       // promiseAjax('./sandbox1.md'),
-      promiseAjax('/od/__eng.md'),
+      // 加时间戳参数 防止 HTTP 缓存, 保证 手动刷新页面时 重新拉取最新内容
+      promiseAjax(`/od/__eng.md?t=${Date.now()}`),
     ]);
     // console.log('log res: ', res);
     const tuiInst = new toastui.Editor.factory({
@@ -30,6 +51,29 @@
       viewer: true,
       initialValue: res.join('\n\n == \n'),
     });
+
+    // outline: 收集标题 方便点击跳转
+    const renderOutline = () => {
+      const headings = document.querySelectorAll('.toastui-editor-contents h1, .toastui-editor-contents h2, .toastui-editor-contents h3');
+      if (!headings.length) {
+        return;
+      }
+      const panel = document.createElement('div');
+      panel.className = 'hl-outline';
+      headings.forEach((heading) => {
+        const item = document.createElement('div');
+        item.className = 'hl-outline-item';
+        item.style.marginLeft = `${(Number(heading.tagName.slice(1)) - 1) * 12}px`;
+        item.textContent = heading.textContent;
+        item.title = heading.textContent;
+        item.addEventListener('click', () => {
+          heading.scrollIntoView({ behavior: 'smooth' });
+        });
+        panel.appendChild(item);
+      });
+      document.body.appendChild(panel);
+    };
+    renderOutline();
   </script>
 </body>
 </html>

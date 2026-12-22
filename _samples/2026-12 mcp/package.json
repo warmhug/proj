@@ -1,0 +1,13 @@
+{
+  "name": "mcp-demo",
+  "private": true,
+  "description": "Minimal hand-written MCP server supporting both stdio and streamable-HTTP transports from one source, extracted from a real managed-agent case.",
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke:local": "node smoke-local.mjs",
+    "smoke:remote": "node smoke-remote.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}
